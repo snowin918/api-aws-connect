@@ -1,6 +1,7 @@
 const userController = require("../controllers").user;
 const matchController = require("../controllers").match;
 const eventController = require("../controllers").event;
+const mobileController = require("../controllers").mobile;
 
 module.exports = app => {
   app.get("/api", (req, res) =>
@@ -43,7 +44,7 @@ module.exports = app => {
   // DELETE a single user by ID
   app.delete("/api/match/:matchId", matchController.delete);
 
-///---EVENTS--- Methods
+  ///---EVENTS--- Methods
   // POST event
   app.post("/api/event", eventController.create);
   // POST event List
@@ -66,4 +67,12 @@ module.exports = app => {
   // DELETE a list of events by IDs
   app.delete("/api/eventList", eventController.deleteList);
 
+  ///---MOBILE--- Methods
+  // POST Create User
+  app.post("/api/mobile/createUser", mobileController.createUser);
+  // POST Create Match
+  app.post("/api/mobile/createMatch", mobileController.createMatch);
+
+  // GET All Events For UserId
+  app.get("/api/mobile/eventsForUser/:userId", mobileController.listOfEventsForUser);
 };
