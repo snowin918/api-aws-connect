@@ -1,9 +1,9 @@
 {
   "development": {
-    "username": "postgres",
-    "password": null,
-    "database": "db-dev",
-    "host": "127.0.0.1",
+    "username": "connect_app_username",
+    "password": "Testpassword1",
+    "database": "connected",
+    "host": "konsta-database-instance.ctldssbdefq6.eu-west-3.rds.amazonaws.com",
     "dialect": "postgres"
   },
   "test": {

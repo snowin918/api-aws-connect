@@ -24,8 +24,7 @@ app.get("*", (req, res) =>
   })
 );
 
-//module.exports = app;
+module.exports = app;
 
-app.set("port", port);
-
-server.listen(port);
+// app.set("port", port);
+// server.listen(port);
