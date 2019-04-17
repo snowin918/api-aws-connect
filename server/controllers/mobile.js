@@ -2,6 +2,7 @@ const User = require("../models").User;
 const Match = require("../models").Match;
 const Event = require("../models").Event;
 const userController = require("./user");
+const matchController = require("./match");
 const Sequelize = require('sequelize');
 const Op = Sequelize.Op;
 
@@ -11,7 +12,7 @@ function validateEmail(email) {
 }
 
 let userAttributes = ['userId', 'email'];
-let matchAttributes = ['userId', 'codeId'];
+let matchAttributes = ['id', 'userId', 'codeId'];
 let eventAttributes = ['codeId', 'name', 'webUrl', 'eventDate'];
 
 module.exports = {
@@ -23,50 +24,7 @@ module.exports = {
     return userController.create(req, res);
   },
   createMatch(req, res) {
-    if (isNaN(req.body.userId) || isNaN(req.body.codeId)) {
-      /// Body Is Invalid
-      return res.status(400).send({ success: false, message: "Error. userId and codeId must be a number" })
-    }
-    /// Body Valid -> Try To Find User
-    return User.findOne({
-      where: { userId: req.body.userId }, 
-      attributes: userAttributes
-    })
-    .then(user => {
-      if (!user) {
-        /// User Not Found
-        return res.status(404).send({ success: false, message: "Error. User Not Found" });
-      }
-      /// User Found -> Try to Find Event
-      return Event.findOne({
-        where: { codeId: req.body.codeId }, 
-        attributes: eventAttributes 
-      })
-      .then(event => {
-        if (!event) {
-          /// Event Not Found
-          return res.status(404).send({ success: false, message: "Error. Event Not Found" });
-        }
-        /// Event Found -> Try To Create Match
-        return Match.findOrCreate({ 
-          where: req.body, 
-          attributes: matchAttributes
-        })
-        .then(match => {
-          /// Match Created
-          let isCreated = match[1];
-          let statusMessage = isCreated ? 'Successfully created a match entity. Event Attached' : 'Successfully found the match entity. Event was Attached';
-          let status = (isCreated ? 201 : 200);
-          res.status(status).send({ success: true, message: statusMessage, data: event });
-        })
-        /// Create Match Error
-        .catch(error => res.status(400).send({ success: false, message: "Error. Can't Create match", data: error }));
-      })
-      /// Fetch Event Error
-      .catch(error => res.status(400).send({ success: false, message: "Error. Can't get event", data: error }));
-    })
-    /// Fetch User Error
-    .catch(error => res.status(400).send({ success: false, message: "Error. Can't Get User", data: error }));
+    return matchController.create(req, res);
   },
   /// ----------------
   /// ----- GET ------
