@@ -23,7 +23,7 @@ module.exports = {
       let isCreate = user[1];
       let statusMessage = isCreate ? 'Successfully created an user entity.' : 'Successfully finded the user entity.';
       let status = (isCreate ? 201 : 200);
-      res.status(status).send({ success: true, message: statusMessage, user:user[0], isCreate: user[1] })
+      res.status(status).send({ success: true, message: statusMessage, data: user[0], isCreate: user[1] })
     })
     .catch(error => res.status(400).send({ success: false, message: "Error. Can't Create User", data: error }));
   },

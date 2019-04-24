@@ -137,7 +137,7 @@ module.exports = {
     return Event.destroy({ 
       where: { codeId: { [Op.or]: req.body.codeIds } }
     })
-    .then((result) => res.status(204).send({ success: true, message: "Successfully deleted the events", result: result }))
-    .catch(error => res.status(400).send({ success: false, message: "Error. Can't delete events", error: error }));
+    .then((result) => res.status(204).send({ success: true, message: "Successfully deleted the events", data: result }))
+    .catch(error => res.status(400).send({ success: false, message: "Error. Can't delete events", data: error }));
   }
 };
