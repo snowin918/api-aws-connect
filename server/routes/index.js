@@ -75,4 +75,8 @@ module.exports = app => {
 
   // GET All Events For UserId
   app.get("/api/mobile/eventsForUser/:userId", mobileController.listOfEventsForUser);
+
+  // DELETE All Matches For userId and codeId
+  app.delete("/api/mobile/deleteMatch", mobileController.deleteUserMatchPair);
+
 };
