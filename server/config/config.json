@@ -1,9 +1,9 @@
 {
   "development": {
-    "username": "connect_app_username",
-    "password": "Testpassword1",
-    "database": "connected",
-    "host": "konsta-database-instance.ctldssbdefq6.eu-west-3.rds.amazonaws.com",
+    "username": "savetheday_user",
+    "password": "AWSsavetheday2019$",
+    "database": "savetheday_database",
+    "host": "savetheday-db.cubjvbkpdkxx.eu-west-3.rds.amazonaws.com",
     "dialect": "postgres"
   },
   "test": {
